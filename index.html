@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>University of Makati</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #e7ddc3;
+            --bg-section: #d2c7a3;
+            --accent-dark: #3f4a3c;
+            --text-dark: #2b2b2b;
+            --accent-red: #8b0000;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-main);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        .navbar {
+            background-color: var(--accent-dark);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 10px 20px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background-color: var(--accent-red);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px;
+            background: linear-gradient(135deg, var(--accent-dark), #2a3328);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin: 0;
+            letter-spacing: 2px;
+            color: #fff;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        .tagline {
+            font-style: italic;
+            font-weight: 600;
+            color: #ffd700;
+            margin-top: 15px;
+            font-size: 1.3rem;
+        }
+
+        .divider {
+            height: 4px;
+            margin: 40px auto;
+            background: repeating-linear-gradient(
+                to right,
+                var(--accent-red),
+                var(--accent-red) 10px,
+                transparent 10px,
+                transparent 20px
+            );
+            max-width: 800px;
+        }
+        .section {
+            background-color: var(--bg-section);
+            padding: 40px;
+            margin: 40px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .section h2 {
+            color: var(--accent-dark);
+            margin-top: 0;
+            font-size: 2rem;
+            border-bottom: 3px solid var(--accent-red);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .program-card {
+            background-color: #fff6dd;
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 6px solid var(--accent-red);
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .program-card h3 {
+            color: var(--accent-dark);
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+
+        .program-card ul {
+            padding-left: 20px;
+            margin-top: 15px;
+        }
+
+        .program-card li {
+            margin-bottom: 8px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--accent-dark);
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer p {
+            margin: 5px 0;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-link active">Home</a>
+            <a href="calculator.html" class="nav-link">Grade Calculator</a>
+            <a href="clubs.html" class="nav-link">Clubs</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="header">
+            <h1>University of Makati</h1>
+            <div class="tagline">Teaching Young Thinkers Since 2025</div>
+        </div>
+
+<div class="section" style="display: flex; flex-wrap: wrap; gap: 30px; align-items: flex-start;">
+    <div style="flex: 1; min-width: 300px;">
+        <h2>About Our School</h2>
+        <p>University of Makati is a educational institution dedicated to teaching young minds and preparing them for the challenges of the future. We take pride in our tradition of academic excellence and friendly enviroment.</p>
+        <p>Our facilities, experienced faculty, and standardized curriculum create an environment where students can thrive academically, socially, and emotionally. We believe in empowering each student to reach their full potential through a balanced approach to education.</p>
+    </div>
+    
+    <div style="flex: 1; min-width: 300px; text-align: center;">
+        <img src="https://visitorcenter.yale.edu/sites/default/files/2023-08/branford-saybrk-2020-03-10_Branford_Harkness-9564.jpg" 
+             alt="Yale University Architecture - Branford and Saybrook Colleges"
+             style="width: 100%; max-width: 500px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+    </div>
+</div>
+        <div class="divider"></div>
+        <div class="section">
+            <h2>Academic Programs</h2>
+            <p>We offer programs to our students that caters to diverse interests and skills:</p>  
+            <div class="programs-grid">
+                <div class="program-card">
+                    <h3>STEM Program</h3>
+                    <p>Our Science, Technology, Engineering, and Mathematics program prepares students for careers in these high-demand fields through:</p>
+                    <ul>
+                        <li>Advanced laboratory facilities</li>
+                        <li>Robotics and coding workshops</li>
+                        <li>Research opportunities</li>
+                        <li>Competition preparation</li>
+                    </ul>
+                </div>
+                <div class="program-card">
+                    <h3>Arts Program</h3>
+                    <p>Our arts program nurtures creativity through visual arts, music, and theater. Students develop their:</p>
+                    <ul>
+                        <li>Creative expression skills</li>
+                        <li>Artistic techniques</li>
+                        <li>Cultural appreciation</li>
+                        <li>Portfolio development</li>
+                    </ul>
+                </div>
+                <div class="program-card">
+                    <h3>Sports Program</h3>
+                    <p>We offer a wide range of competitive and recreational sports programs communication, physical fitness, and sportmanship.</p>
+                    <ul>
+                        <li>Varsity teams training</li>
+                        <li>Intramural competitions</li>
+                        <li>Fitness and wellness programs</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="section">
+            <h2>Our Mission & Vision</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div class="program-card">
+                    <h3>Mission</h3>
+                    <p>To provide a memorable educational experience that empowers students with knowledge, skills, and values necessary to excel in their chosen fields and contribute greatly to society.</p>
+                </div>
+                <div class="program-card">
+                    <h3>Vision</h3>
+                    <p>To be recognized as a leading educational institution that produces great thinkers, responsible leaders, and compassionate individuals who show the world their skills and talents.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="footer-content">
+            <h2 style="color: white; margin-top: 0;">Univeristy of Makati</h2>
+            <p>7248 Malugay Street, 1203 Makati, Philippines/p>
+            <p>Phone: (888) 721-2848 | Email: uniofmakati@uom.edu.ph</p>
+            <p>© 2025 University of Makati. All rights reserved.</p>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

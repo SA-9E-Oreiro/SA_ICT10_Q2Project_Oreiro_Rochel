@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>School Club Information</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2023.11.1/core.css" />
+    <script type="module" src="https://pyscript.net/releases/2023.11.1/core.js"></script>
+    <style>
+        :root {
+            --bg-main: #e7ddc3;
+            --bg-section: #d2c7a3;
+            --accent-dark: #3f4a3c;
+            --text-dark: #2b2b2b;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-main);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            padding: 20px;
+        }
+
+        .clubs-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            letter-spacing: 2px;
+            color: var(--accent-dark);
+        }
+
+        .divider {
+            height: 4px;
+            margin: 30px auto;
+            background: repeating-linear-gradient(
+                to right,
+                var(--accent-dark),
+                var(--accent-dark) 10px,
+                transparent 10px,
+                transparent 20px
+            );
+        }
+
+        .clubs-box {
+            background-color: var(--bg-section);
+            padding: 40px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .club-selector {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--accent-dark);
+            background: white;
+            font-size: 16px;
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 25px;
+            border-radius: 4px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            background-color: var(--accent-dark);
+            color: white;
+            letter-spacing: 2px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background-color: #2a3328;
+        }
+
+        .club-info-box {
+            margin-top: 40px;
+            padding: 30px;
+            background-color: #fff6dd;
+            border-left: 6px solid var(--accent-dark);
+            line-height: 1.8;
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            white-space: pre-line;
+        }
+
+        .loading {
+            color: var(--accent-dark);
+            font-style: italic;
+            text-align: center;
+        }
+
+        .error {
+            color: #d32f2f;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="clubs-wrapper">
+        <h1>School Club Information</h1>
+        <div class="divider"></div>
+
+        <div class="clubs-box">
+            <label for="club-select" style="display: block; margin-bottom: 10px; font-weight: 600;">Select a club:</label>
+            <select id="club-select" class="club-selector">
+                <option value="">-- Choose a Club --</option>
+                <option value="robotics">Robotics Club</option>
+                <option value="debate">Debate Club</option>
+                <option value="art">Art Club</option>
+                <option value="music">Music Club</option>
+                <option value="science">Science Club</option>
+                <option value="literature">Book Club</option>
+            </select>
+
+            <button id="show-info-btn" type="button">Show Club Information</button>
+        </div>
+
+        <div id="club-info" class="club-info-box">
+            <span class="loading">Select a club and click "Show Club Information"</span>
+        </div>
+    </div>
+
+    <py-config>
+        packages = []
+    </py-config>
+
+    <py-script>
+import asyncio
+from js import document, console
+from pyodide.ffi import create_proxy
+
+# Club dictionary
+clubs = {
+    "robotics": {
+        "name": "Robotics Club",
+        "description": "Design, build, and program robots.",
+        "meeting_time": "Every Tuesday 3:45-5:30 PM",
+        "location": "Computer Lab",
+        "advisor": "Ms. Onofre",
+        "members": "7",
+        "category": "Academic"
+    },
+    "debate": {
+        "name": "Debate Club",
+        "description": "Develop public speaking and critical thinking skills through debates.",
+        "meeting_time": "Every Wednesday 4:00-5:30 PM",
+        "location": "Room 203",
+        "advisor": "Sir Penan",
+        "members": "12",
+        "category": "Academic"
+    },
+    "art": {
+        "name": "Art Club",
+        "description": "Explore various art forms including painting, drawing, and sculpture.",
+        "meeting_time": "Every Monday 3:30-5:00 PM",
+        "location": "Art Room",
+        "advisor": "Ms. Llanes",
+        "members": "15",
+        "category": "Arts"
+    },
+    "music": {
+        "name": "Music Club",
+        "description": "Practice and perform music from classical to modern music.",
+        "meeting_time": "Every Thursday 4:00-6:00 PM",
+        "location": "Music Hall",
+        "advisor": "Ms. Llanes",
+        "members": "24",
+        "category": "Arts"
+    },
+    "science": {
+        "name": "Science Club",
+        "description": "Conduct experiments and expand scientific knowledge.",
+        "meeting_time": "Every Friday 3:45-5:15 PM",
+        "location": "Science Lab 1",
+        "advisor": "Sir Lucena",
+        "members": "20",
+        "category": "Academic"
+    },
+    "literature": {
+        "name": "Book Club",
+        "description": "Discuss and analyze various forms of writing to promote the love for literature.",
+        "meeting_time": "Every Wednesday 3:30-5:00 PM",
+        "location": "Room 201",
+        "advisor": "Sir Chua",
+        "members": "18",
+        "category": "Academic"
+    }
+}
+
+def display_club_info(club_key):
+    """Display club information in formatted string"""
+    if club_key not in clubs:
+        return "Error: Club not found."
+    
+    club = clubs[club_key]
+    
+    # Format exactly like the screenshot
+    info = f"{club['name']}\n\n"
+    info += f"Description: {club['description']}\n"
+    info += f"Meeting Time: {club['meeting_time']}\n"
+    info += f"Location: {club['location']}\n"
+    info += f"Advisor: {club['advisor']}\n"
+    info += f"Number of Members: {club['members']}\n"
+    info += f"Category: {club['category']}"
+    
+    return info
+
+def handle_button_click(event=None):
+    """Handle the button click to show club info"""
+    try:
+        select = document.getElementById("club-select")
+        output = document.getElementById("club-info")
+        
+        club_key = select.value
+        
+        if not club_key:
+            output.innerHTML = '<span class="error">Please select a club first</span>'
+            return
+        
+        # Get club info using Python function
+        club_info = display_club_info(club_key)
+        
+        # Display the result
+        output.innerText = club_info
+        output.style.display = "block"
+        
+    except Exception as e:
+        console.error(f"Error: {e}")
+        output = document.getElementById("club-info")
+        output.innerHTML = f'<span class="error">Error: {str(e)}</span>'
+
+# Setup button click handler
+def setup():
+    """Setup the button click handler"""
+    try:
+        button = document.getElementById("show-info-btn")
+        handler = create_proxy(handle_button_click)
+        button.addEventListener("click", handler)
+        
+        # Show initial message
+        output = document.getElementById("club-info")
+        output.innerHTML = '<span class="loading">Select a club and click the button.</span>'
+        
+        console.log("Club system ready!")
+        
+    except Exception as e:
+        console.error(f"Setup error: {e}")
+
+# Run setup
+setup()
+    </py-script>
+</body>
+</html>
